@@ -1,0 +1,9 @@
+{
+  "name": "Cricket Career 2027 Ultimate Edition",
+  "short_name": "Cricket Career 27",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#061522",
+  "theme_color": "#071827",
+  "orientation": "any"
+}
