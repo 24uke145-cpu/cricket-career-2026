@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071827"><link rel="manifest" href="manifest.webmanifest">
+<title>Cricket Career 2027 – Ultimate Edition</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand">🏏 CRICKET CAREER <b>2027</b></div><div class="tag">ULTIMATE EDITION · BUILD 0.1</div></header>
+<main>
+<section id="home" class="screen active">
+  <div class="hero"><div class="hero-copy"><p class="eyebrow">YOUR JOURNEY. YOUR TEAM. YOUR LEGACY.</p><h1>RISE TO THE<br><span>TOP OF CRICKET.</span></h1><p>Play matches, build a squad and lead your country to glory.</p><button class="primary" onclick="show('match')">▶ QUICK MATCH</button></div><div class="hero-ball">🏏</div></div>
+  <div class="tiles">
+    <button class="tile" onclick="show('career')"><span>🧢</span><b>CAREER MODE</b><small>Build your player</small></button>
+    <button class="tile" onclick="show('teams')"><span>🛡️</span><b>TEAM MANAGER</b><small>Squads & playing XI</small></button>
+    <button class="tile" onclick="show('match')"><span>🏟️</span><b>3D-STYLE MATCH</b><small>Bat, bowl and field</small></button>
+    <button class="tile" onclick="show('tournament')"><span>🏆</span><b>TOURNAMENTS</b><small>IPL & internationals</small></button>
+  </div>
+  <p class="notice">Prototype build: match presentation and controls are playable; full 3D animation and native APK packaging are later development stages.</p>
+</section>
+
+<section id="match" class="screen">
+  <div class="section-head"><button class="back" onclick="show('home')">← MENU</button><div><p class="eyebrow">MATCH CENTRE</p><h2>STADIUM LIVE</h2></div></div>
+  <div class="stadium">
+    <div class="sky"></div><div class="stands">● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ●</div>
+    <div class="scoreboard"><div><small id="batTeam">CHENNAI SUPER KINGS</small><strong id="score">0/0</strong><span id="overs">0.0 overs</span></div><div class="target">TARGET <b id="target">—</b></div></div>
+    <div class="pitch"><div class="crease"></div><div class="batter">🏏</div><div class="ball" id="ball">●</div><div class="bowler">🏃</div></div>
+    <div class="commentary" id="commentary">Welcome to the stadium. Choose a shot to play the first ball.</div>
+  </div>
+  <div class="match-controls"><div class="control-title">BATTING CONTROLS</div><div class="shot-grid">
+    <button onclick="playBall('DEFEND')">🛡️<b>DEFEND</b><small>Safe timing</small></button>
+    <button onclick="playBall('DRIVE')">↗️<b>DRIVE</b><small>Balanced</small></button>
+    <button onclick="playBall('LOFT')">🚀<b>LOFT</b><small>High risk</small></button>
+    <button onclick="playBall('SWEEP')">〰️<b>SWEEP</b><small>Spin attack</small></button>
+  </div><div class="match-actions"><button class="secondary" onclick="newMatch()">NEW INNINGS</button><button class="secondary" onclick="show('teams')">CHANGE TEAM</button></div></div>
+  <div class="mini-stats"><span>RUN RATE <b id="rr">0.00</b></span><span>LAST BALL <b id="last">—</b></span><span>WICKETS <b id="wkts">0</b></span></div>
+</section>
+
+<section id="career" class="screen">
+ <div class="section-head"><button class="back" onclick="show('home')">← MENU</button><div><p class="eyebrow">PLAYER DEVELOPMENT</p><h2>MY CAREER</h2></div></div>
+ <div class="profile"><div class="avatar">🏏</div><div><small>YOUR PLAYER</small><h2 id="playerName">Rookie Player</h2><p>India · Right-hand batter</p></div><span class="rating">OVR <b id="ovr">62</b></span></div>
+ <div class="panel"><h3>CAREER PROGRESS</h3><div class="progress"><i id="progressBar"></i></div><p id="xpText">0 / 100 XP to next level</p><div class="stats-row"><div><b id="matches">0</b><small>MATCHES</small></div><div><b id="runs">0</b><small>RUNS</small></div><div><b id="best">0</b><small>HIGH SCORE</small></div></div></div>
+ <div class="panel"><h3>TRAINING</h3><div class="train-grid"><button onclick="train('Batting')">🏏 Batting +1</button><button onclick="train('Bowling')">🎯 Bowling +1</button><button onclick="train('Fitness')">💪 Fitness +1</button></div><p class="muted">Training points are earned by playing matches.</p></div>
+</section>
+
+<section id="teams" class="screen">
+ <div class="section-head"><button class="back" onclick="show('home')">← MENU</button><div><p class="eyebrow">SQUAD HUB</p><h2>TEAM MANAGER</h2></div></div>
+ <div class="tabs"><button class="selected" id="iplTab" onclick="loadTeams('ipl')">IPL 2027</button><button id="intTab" onclick="loadTeams('international')">INTERNATIONAL</button></div>
+ <div class="team-list" id="teamList"></div><div class="panel" id="squadPanel"><h3>SELECT A TEAM</h3><p class="muted">Choose a team to view its squad and playing XI.</p></div>
+</section>
+
+<section id="tournament" class="screen">
+ <div class="section-head"><button class="back" onclick="show('home')">← MENU</button><div><p class="eyebrow">COMPETITION HUB</p><h2>TOURNAMENTS</h2></div></div>
+ <div class="tournament-card"><span>🏆</span><div><h3>IPL 2027</h3><p>10 franchises · T20 format</p></div><button onclick="show('teams')">SQUADS →</button></div>
+ <div class="tournament-card"><span>🌍</span><div><h3>International Series</h3><p>10 national teams · T20 / ODI / Test</p></div><button onclick="loadTeams('international');show('teams')">TEAMS →</button></div>
+ <div class="tournament-card"><span>🎯</span><div><h3>Career Challenge</h3><p>Earn runs, XP and player upgrades</p></div><button onclick="show('career')">PLAY →</button></div>
+</section>
+</main>
+<footer>CRICKET CAREER 2027 <span>UNOFFICIAL FAN-MADE PROTOTYPE</span></footer>
+<script src="app.js"></script>
+</body></html>
